@@ -17,5 +17,5 @@ Full documentation is here: [Documentation](https://github.com/wromijn/openscad-
 | -------- | ------- |------- |
 | <img src="https://github.com/user-attachments/assets/3688b972-d942-4298-bd12-60794817c5e4" width="100"> | [Bathroom drawer bin](https://github.com/wromijn/openscad-gridfinity-block/wiki/Example:-Bathroom-drawer-bin) | This is what I created the library for. Multiple round cutouts for storing bottles in a bathroom cabinet drawer. |
 | | Tech showcase | Demonstration of the gb_cube_hole and gb_cylinder_hole modules. |
-| | Bin with scoop and label | There are dozens of better libraries for these, but I wanted to see if I could make a standard bin from the block. |
+| | Bin with scoop and label | There are dozens of better libraries for this, but I wanted to see if I could make a standard bin from the block. |
 | | Tray for a pen | Demo for a simple custom bin. |
