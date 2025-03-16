@@ -41,5 +41,5 @@ module pen_hole() {
     }
 }
 ```
+![fountain-pen-tray](https://github.com/user-attachments/assets/a31aae5e-6b81-4bb1-8094-37e14b0c16ea)
 
-![fountain-pen-tray](https://github.com/user-attachments/assets/bf923670-0d29-40ff-b08d-6e1fda03fdcc)
