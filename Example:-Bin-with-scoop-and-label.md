@@ -1,4 +1,4 @@
-Parameterized bin with scoop. The scoop and label are nested under the square hole so that they are subtracted from the hole, which adds them to the bin.
+Parametrized bin with scoop. The scoop and label are nested under the square hole so that they are subtracted from the hole, which adds them to the bin.
 
 ```openscad
 use <openscad-gridfinity-block/gridfinity_block.scad>;
