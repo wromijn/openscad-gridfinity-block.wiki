@@ -1,14 +1,6 @@
 # Gridfinity Block 
 A solid block to create custom bins.
 
-## Quickstart
-Create a block that's 3 units wide, 2 units deep and 6U high with the [0,0,0] point being the origin of the top surface inside the bin walls:
-```openscad
-use <openscad-gridfinity-block/gridfinity_block.scad>
-
-gridfinity_block([ 3, 2, 6 ]);
-```
-
 ## Documentation
 Full documentation is here: [Documentation](https://github.com/wromijn/openscad-gridfinity-block/wiki/Documentation)
 
