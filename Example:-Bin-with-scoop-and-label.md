@@ -26,11 +26,11 @@ if($preview) {
 }
 
 gridfinity_block([ width, length, height ], stacking_lip = stacking_lip, center = false) {
-    // intersection with the standard cube hole to get a rounded inside corner with the correct radius
+    // intersection with the standard square hole to get a rounded inside corner with the correct radius
     intersection() {
         translate([0,0,-$inner_height])
             scooped_bin($inner_width, $inner_length, $inner_height+almost_zero, scoop_radius);
-        gb_cube_hole([0,0], [$inner_width, $inner_length], $inner_height);
+        gb_square_hole([0,0], [$inner_width, $inner_length], $inner_height);
     }
 }
 
