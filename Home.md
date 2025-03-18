@@ -1,5 +1,3 @@
-**TODO: format lists**
-
 ## 1. Installation
 **TODO: write something about versions and settings for optimal performance**
 Before using this library, ensure you have OpenSCAD installed. Then, download the library files from the [GitHub repository](https://github.com/wromijn/openscad-gridfinity-block).
@@ -20,22 +18,22 @@ $fn = 128; // Higher values result in smoother curves
 
 To generate a basic Gridfinity-compatible bin, use the gridfinity_block() function:
 
-**gridfinity_block([width, depth, height], stacking_lip, center);**
+**gridfinity_block(size = [width, depth, height], stacking_lip = false, center = false);**
 
 Parameters:
-	•	[width, depth, height] → Defines the size of the bin in Gridfinity units:
-	•	width = Number of 42mm-wide units.
-	•	depth = Number of 42mm-deep units.
-	•	height = Number of “U” units in height (7mm each).
-	•	stacking_lip (default: false) → Adds a lip for secure stacking.
-	•	center (default: false) → Determines the position of the OpenSCAD origin ([0,0,0]):
-	•	false → Origin is at the bottom-left corner of the top surface inside the walls.
-	•	true → Origin is at the center of the top surface.
+* size [width, depth, height] → Defines the size of the bin in Gridfinity units:
+  * width = Number of 42mm-wide units.
+  * depth = Number of 42mm-deep units.
+  * height = Number of “U” units in height (7mm each).
+* stacking_lip (default: false) → Adds a lip for secure stacking.
+* center (default: false) → Determines the position of the OpenSCAD origin ([0,0,0]):
+  * false → Origin is at the bottom-left corner of the top surface inside the walls.
+  * true → Origin is at the center of the top surface.
 
 Example:
 
 ```openscad
-gridfinity_block([2, 3, 6], stacking_lip = true, center = false);
+gridfinity_block([2, 3, 6], stacking_lip = true);
 ```
 
 This creates a 2x3 bin, 6U high, with a stacking lip. The origin is at the bottom-left corner of the top surface inside the walls.
@@ -46,73 +44,77 @@ gridfinity_block([2, 3, 6], stacking_lip = true, center = true);
 
 This creates the same bin, but the origin is centered on the top surface.
 
-**TODO: describe $vars**
-
 ## 3. Adding Internal Features
 
 Once the block is created, you can carve out internal features using built-in functions.
 
-### 3.1 Creating Square Holes
-**TODO: add center parameter**
-To create a rectangular cutout within the bin, use:
+### 3.1 Nesting
 
-**gb_square_hole(position, size, depth);**
-
-Parameters:
-	•	position: [x, y] coordinates in Gridfinity units.
-	•	size: [width, length] dimensions.
-	•	depth: Vertical depth of the cut.
-
-Example:
+Anything you nest inside the block gets automatically subtracted. This cuts the shape of the sphere out of the block:
 
 ```openscad
-gridfinity_block([2, 2, 6], stacking_lip = true) {
-    gb_square_hole([10, 10], [30, 30], depth = 15);
+gridfinity_block([1, 1, 6], stacking_lip = true, center = true) {
+    sphere(20);
 }
 ```
 
-Creates a 30x30mm square hole at position (10,10), cutting 15mm deep.
+There are 3 variables available inside the nested block (but not outside of it!):
 
-**TODO: describe $vars and coordinates**
+| Variable | Value | 
+| -------- | ------- |
+| $inner_width | The available width (x-axis distance) from wall to wall inside the block |
+| $inner_height | The available length (y-axis distance) from wall to wall inside the block |
+| $inner_height | The available height (z-axis distance) from the top of the floor to the top of the block |
 
-### 3.2 Creating Round Holes
+### 3.2 Creating Square Holes
 
-For circular cutouts, use:
+For your convenience, there is a module to create a rectangular cutout within the bin:
 
-**gb_round_hole(position, diameter, depth);**
+**gb_square_hole(position = [x, y], size = [width, length], depth, center = false, radius=0.8);**
 
 Parameters:
-	•	position: [x, y] center of the hole.
-	•	diameter: Width of the hole.
-	•	depth: Vertical depth.
+* position: [x, y] coordinates
+* size: [width, length] dimensions of the cut
+* depth: Vertical depth of the cut.
+* center: whether the position is the bottom-left point or the center of the cut
+* radius: the radius of the rounded corners. The default of 0.8 is just right to fit inside the corners of the block.
 
 Example:
 
 ```openscad
-gridfinity_block([2, 2, 6], stacking_lip = true) {
+gridfinity_block([2, 1, 6], stacking_lip = true) {
+    gb_square_hole([0, 0], [$inner_width, $inner_height], depth = 15);
+}
+```
+
+Creates a square hole over the full size of the cube, cutting 15mm deep.
+
+### 3.3 Creating Round Holes
+
+For circular cutouts, use:
+
+**gb_round_hole(position = [x, y], diameter, depth);**
+
+Parameters:
+* position: [x, y] center of the hole.
+* diameter: Width of the hole.
+* depth: Vertical depth.
+
+Example:
+
+```openscad
+gridfinity_block([1, 1, 6], stacking_lip = true) {
     gb_round_hole([15, 15], 10, depth = 10);
 }
 ```
 
 Creates a 10mm diameter hole at (15,15), 10mm deep.
 
-**TODO: describe $vars and coordinates**
-
-### 3.3 Custom Subtractions
-
-To manually remove material using OpenSCAD’s difference() operation:
-
-```openscad
-gridfinity_block([2, 2, 6]) {
-    translate([10, 10, -5]) cube([20, 20, 10]);
-}
-```
-
-This subtracts a 20x20x10mm cube positioned at (10,10, -5).
-
 ## 4. Advanced shapes
 
 **TODO: write this part**
+
+**TODO: describe $vars and coordinates inside the shapes**
 
 ## 5. Examples
 
