@@ -2,7 +2,7 @@
 A solid block to create custom bins.
 
 ## Documentation
-Full documentation is here: [Documentation](https://github.com/wromijn/openscad-gridfinity-block/wiki/Documentation)
+You can find the documentation here: [Documentation](https://github.com/wromijn/openscad-gridfinity-block/wiki/Documentation)
 
 ## Examples
 | Image | Example | Description |
