@@ -2,6 +2,8 @@
 
 The Gridfinity Block library provides a parametric OpenSCAD model for creating custom storage bins that integrate seamlessly with the Gridfinity system. This library defines a solid block that can be customized using built-in subtraction functions to carve out specific shapes, holes, or compartments.
 
+**TODO: format lists**
+
 ## 1. Installation
 **TODO: write something about versions and settings for optimal performance**
 Before using this library, ensure you have OpenSCAD installed. Then, download the library files from the [GitHub repository](https://github.com/wromijn/openscad-gridfinity-block).
