@@ -1,6 +1,5 @@
 ## 1. Installation
-**TODO: write something about versions and settings for optimal performance**
-Before using this library, ensure you have OpenSCAD installed. Then, download the library files from the [GitHub repository](https://github.com/wromijn/openscad-gridfinity-block).
+Before using this library, ensure you have OpenSCAD installed. The Development Snapshots (especially with the Manifold backend) are a LOT faster than the 2021.01 version. Then, download the library files from the [GitHub repository](https://github.com/wromijn/openscad-gridfinity-block).
 
 To use the library in OpenSCAD, include it in your script:
 
@@ -21,12 +20,12 @@ To generate a basic Gridfinity-compatible bin, use the gridfinity_block() functi
 **gridfinity_block(size = [width, depth, height], stacking_lip = false, center = false);**
 
 Parameters:
-* size [width, depth, height] → Defines the size of the bin in Gridfinity units:
+* **size [width, depth, height]** → Defines the size of the bin in Gridfinity units:
   * width = Number of 42mm-wide units.
   * depth = Number of 42mm-deep units.
   * height = Number of “U” units in height (7mm each).
-* stacking_lip (default: false) → Adds a lip for secure stacking.
-* center (default: false) → Determines the position of the OpenSCAD origin ([0,0,0]):
+* **stacking_lip** → Adds a lip for secure stacking.
+* **center** → Determines the position of the OpenSCAD origin ([0,0,0]):
   * false → Origin is at the bottom-left corner of the top surface inside the walls.
   * true → Origin is at the center of the top surface.
 
@@ -73,11 +72,11 @@ For your convenience, there is a module to create a rectangular cutout within th
 **gb_square_hole(position = [x, y], size = [width, length], depth, center = false, radius=0.8);**
 
 Parameters:
-* position: [x, y] coordinates
-* size: [width, length] dimensions of the cut
-* depth: Vertical depth of the cut.
-* center: whether the position is the bottom-left point or the center of the cut
-* radius: the radius of the rounded corners. The default of 0.8 is just right to fit inside the corners of the block.
+* **position [x, y]** → coordinates
+* **size [width, length]** → dimensions of the cut
+* **depth** → Vertical depth of the cut.
+* **center** → whether the position is the bottom-left point or the center of the cut
+* **radius** → the radius of the rounded corners. The default of 0.8 is just right to fit inside the corners of the block.
 
 Example:
 
@@ -96,9 +95,9 @@ For circular cutouts, use:
 **gb_round_hole(position = [x, y], diameter, depth);**
 
 Parameters:
-* position: [x, y] center of the hole.
-* diameter: Width of the hole.
-* depth: Vertical depth.
+* **position [x, y]** → center of the hole.
+* **diameter** → Width of the hole.
+* **depth** → Vertical depth.
 
 Example:
 
@@ -112,9 +111,35 @@ Creates a 10mm diameter hole at (15,15), 10mm deep.
 
 ## 4. Advanced shapes
 
-**TODO: write this part**
+You can also nest shapes _inside_ a gb_square_hole or gb_round_hole. These will be subtracted from the hole. Because the hole itself is subtracted from the block, the shapes that are nested in a hole will be _added_ to the block.
 
-**TODO: describe $vars and coordinates inside the shapes**
+This snippet from the "Bin with scoop and label" example shows how this works:
+
+```openscad
+gridfinity_block([ width, length, height ], stacking_lip = stacking_lip, center = false) {
+    gb_square_hole( [0, 0], [$inner_width, $inner_length], $inner_height) {
+        scoop($inner_width, scoop_radius);
+        label($inner_width, $inner_length, $inner_height);
+    }
+}
+```
+
+The scoop and label modules are subtracted from the gb_square_hole, which results in them being added to the final shape.
+
+### Coordinate system inside a hole
+
+* Inside a gb_round_hole, the [0,0,0] point is at the center of the floor of the hole.
+* Inside a gb_square_hole, the [0,0,0] point is at the bottom left (lowest x and y coordinate) corner of the floor of the hole.
+
+### Variables
+
+The 3 variables that are available inside the block are also available inside the holes, but with values relative to the hole:
+
+| Variable | Value | 
+| -------- | ------- |
+| $inner_width | The available width (x-axis distance) from wall to wall inside the hole (diameter in case of a round hole) |
+| $inner_height | The available length (y-axis distance) from wall to wall inside the hole (diameter in case of a round hole) |
+| $inner_height | The available height (z-axis distance) from the top of the floor to the top of the hole |
 
 ## 5. Examples
 
