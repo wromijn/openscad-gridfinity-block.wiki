@@ -29,6 +29,8 @@ Parameters:
   * false → Origin is at the bottom-left corner of the top surface inside the walls.
   * true → Origin is at the center of the top surface.
 
+_**Note: "center" is not so much about the position of the block as it is about selecting the coordinate system for your project. Choose wisely!**_
+
 Example:
 
 ```openscad
