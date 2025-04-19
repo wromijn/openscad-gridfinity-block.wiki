@@ -2,7 +2,7 @@ Tray to store a fountain pen and 2 packs of ink cartridges. Not completely param
 
 
 ```openscad
-use <openscad-gridfinity-block/gridfinity_block.scad>;
+use <openscad-gridfinity-block/gridfinity_block.scad>
 
 $fn=128;
 
