@@ -1,5 +1,5 @@
 ## 1. Installation
-Before using this library, ensure you have a Development Snapshot of OpenSCAD installed. Unfortunately, OpenSCAD 2021.01 is not supported. Also, consider selecting the Manifold backend for faster rendering. Then, download the library files from the [GitHub repository](https://github.com/wromijn/openscad-gridfinity-block).
+Before using this library, ensure you have OpenSCAD installed. The Development Snapshots are significantly faster, but not required. Also, consider selecting the Manifold backend for faster rendering. Then, download the library files from the [GitHub repository](https://github.com/wromijn/openscad-gridfinity-block).
 
 To use the library in OpenSCAD, include it in your script:
 
