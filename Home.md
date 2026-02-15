@@ -17,7 +17,7 @@ $fn = 128; // Higher values result in smoother curves
 
 To generate a basic Gridfinity-compatible bin, use the gridfinity_block() function:
 
-**gridfinity_block(size = [width, depth, height], stacking_lip = false, center = false);**
+**gridfinity_block(size = [width, depth, height], stacking_lip = false, magnets = true, center = false);**
 
 Parameters:
 * **size [width, depth, height]** → Defines the size of the bin in Gridfinity units:
@@ -25,6 +25,7 @@ Parameters:
   * depth = Number of 42mm-deep units.
   * height = Number of “U” units in height (7mm each).
 * **stacking_lip** → Adds a lip for secure stacking.
+* **magnets** → Add holes to the bottom to fit 6x2mm magnets.
 * **center** → Determines the position of the OpenSCAD origin ([0,0,0]):
   * false → Origin is at the bottom-left corner of the top surface inside the walls.
   * true → Origin is at the center of the top surface.
